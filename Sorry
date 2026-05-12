@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I am So Sorry! 🥺</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            height: 100vh; display: flex; align-items: center; justify-content: center;
+            font-family: 'Poppins', sans-serif; margin: 0; overflow: hidden;
+        }
+        .card {
+            background: white; padding: 40px; border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1); text-align: center; width: 80%; max-width: 400px;
+        }
+        h1 { color: #d63031; font-size: 2rem; }
+        p { color: #636e72; margin-bottom: 30px; }
+        .btns { display: flex; justify-content: center; gap: 20px; }
+        button {
+            padding: 12px 25px; border: none; border-radius: 50px;
+            font-weight: bold; cursor: pointer; transition: 0.3s;
+        }
+        #yesBtn { background: #ff7675; color: white; font-size: 1.1rem; }
+        #noBtn { background: #dfe6e9; color: #2d3436; position: relative; }
+        .success-msg { display: none; color: #27ae60; font-size: 1.5rem; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="mainCard">
+        <div style="font-size: 80px;">🥺</div>
+        <h1>I'm So Sorry!</h1>
+        <p>Mujhse galti ho gayi bhai, kya tum mujhe maaf karoge?</p>
+        
+        <div class="btns">
+            <button id="yesBtn" onclick="maafKiya()">Haan, Maaf Kiya ✨</button>
+            <button id="noBtn" onmouseover="moveButton()">Nahi 😡</button>
+        </div>
+    </div>
+
+    <div class="success-msg" id="msg">
+        Yay! ❤️ <br> Ab ek smile bhej do!
+    </div>
+
+    <script>
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            btn.style.position = 'absolute';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function maafKiya() {
+            document.getElementById('mainCard').style.display = 'none';
+            document.getElementById('msg').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
